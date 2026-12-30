@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draft Master · Steam</title>
+<style>body{margin:0;background:#13161b;color:#ece8e1;font:16px/1.4 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px}a{color:#16ad69;font-weight:700}</style></head>
+<body><div><p id="m">Returning to Draft Master…</p><p><a id="go" href="#">Open Draft Master</a></p></div>
+<script>
+// Steam OpenID sends the player here. We pass the answer back into the app; the app itself asks Steam to confirm it.
+var q = location.search.slice(1), url = 'org.lokio.draft://steam?' + q;
+document.getElementById('go').href = 'intent://steam?' + q + '#Intent;scheme=org.lokio.draft;package=org.lokio.draft;end';
+if (q.indexOf('openid.claimed_id') < 0) document.getElementById('m').textContent = 'Sign-in was cancelled. You can close this page.';
+else location.replace(url);
+</script></body></html>
